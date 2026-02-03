@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Shtaiwi - Software Engineer CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            color: #f7f7f7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, rgba(15, 23, 42, 0.9), rgba(30, 27, 75, 0.9));
+        }
+
+        /* Animated background blobs */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .blob1 {
+            width: 384px;
+            height: 384px;
+            background: #3b82f6;
+            top: 0;
+            right: 0;
+            animation-delay: 0s;
+        }
+
+        .blob2 {
+            width: 384px;
+            height: 384px;
+            background: #06b6d4;
+            bottom: 0;
+            left: 0;
+            animation-delay: 1s;
+        }
+
+        .blob3 {
+            width: 384px;
+            height: 384px;
+            background: #1e40af;
+            top: 50%;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.15;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.98));
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 40px;
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Profile Section */
+        .profile-image {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid transparent;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4, #1e40af);
+            padding: 4px;
+            box-shadow: 0 20px 25px rgba(59, 130, 246, 0.3);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.2), 0 0 40px rgba(59, 130, 246, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.4), 0 0 80px rgba(59, 130, 246, 0.2);
+            }
+        }
+
+        .profile-image-inner {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e40af, #06b6d4, #1e3a8a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .name {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .name h1 {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .name .gradient-text {
+            font-size: 32px;
+            background: linear-gradient(135deg, #60a5fa, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .title p:first-child {
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(to right, #93c5fd, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        .title p:last-child {
+            font-size: 14px;
+            color: #93c5fd;
+        }
+
+        .divider {
+            height: 4px;
+            background: linear-gradient(to right, #3b82f6, #06b6d4, #1e40af);
+            border-radius: 2px;
+            margin-bottom: 24px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        /* Contact Section */
+        .section-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #93c5fd, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            color: #3b82f6;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .contact-item p:first-child {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .contact-item p:last-child {
+            font-size: 14px;
+            color: white;
+        }
+
+        .contact-item a {
+            font-size: 14px;
+            color: white;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            color: #93c5fd;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #475569, #334155);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.5);
+            border-color: rgba(148, 163, 184, 0.8);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Skills Section */
+        .skill-item {
+            margin-bottom: 12px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .skill-header p:first-child {
+            font-size: 14px;
+            color: white;
+        }
+
+        .skill-header p:last-child {
+            font-size: 12px;
+            color: #93c5fd;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            border-radius: 4px;
+            transition: all 0.5s ease;
+        }
+
+        .skill-item:hover .skill-progress {
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Languages Section */
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .language-item:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.2));
+        }
+
+        .language-item p:first-child {
+            font-size: 14px;
+            color: white;
+        }
+
+        .language-item p:last-child {
+            font-size: 12px;
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 48px;
+            animation: slideInRight 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+            overflow-y: auto;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 48px;
+        }
+
+        section h2 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid transparent;
+            background: linear-gradient(to right, #60a5fa, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        section h2 svg {
+            width: 28px;
+            height: 28px;
+            color: #3b82f6;
+        }
+
+        /* About Section */
+        .about-text {
+            color: #d1d5db;
+            line-height: 1.8;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .about-text:hover {
+            color: white;
+        }
+
+        /* Experience Items */
+        .experience-item {
+            border-left: 4px solid transparent;
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.5), rgba(6, 182, 212, 0.5));
+            background-clip: padding-box;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 8px;
+            background-color: rgba(30, 41, 59, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            background-color: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
+        }
+
+        .experience-item h3 {
+            font-size: 18px;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .experience-item .company {
+            font-size: 14px;
+            color: #93c5fd;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .experience-item .period {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .experience-item .description {
+            font-size: 14px;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        /* Education Cards */
+        .education-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.9));
+            border: 2px solid rgba(59, 130, 246, 0.4);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover {
+            border-color: rgba(59, 130, 246, 0.8);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
+            transform: scale(1.05);
+        }
+
+        .education-card h3 {
+            font-size: 16px;
+            background: linear-gradient(to right, #60a5fa, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        .education-card p {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .education-card .institution {
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        .education-card .year {
+            color: #9ca3af;
+        }
+
+        .education-card .description {
+            color: #d1d5db;
+            font-size: 13px;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.9));
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .course-card h3 {
+            font-size: 14px;
+            color: white;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .course-card p {
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .course-card .institution {
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        .course-card .year {
+            color: #9ca3af;
+        }
+
+        /* Technical Skills Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.6), rgba(6, 182, 212, 0.6));
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
+        }
+
+        .tech-card h3 {
+            font-size: 16px;
+            color: white;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .tech-card p {
+            font-size: 14px;
+            color: #e5e7eb;
+            line-height: 1.5;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(to right, rgba(30, 58, 138, 0.6), rgba(6, 182, 212, 0.6));
+            border: 2px solid rgba(59, 130, 246, 0.6);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .cta-section:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.5);
+        }
+
+        .cta-section h3 {
+            font-size: 24px;
+            background: linear-gradient(to right, #93c5fd, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            color: #d1d5db;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #1e40af, #1e3a8a);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.5);
+            transform: scale(1.1);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, #475569, #334155);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 16px rgba(107, 114, 128, 0.5);
+            transform: scale(1.1);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            margin-top: 32px;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+                padding: 32px;
+            }
+
+            .main-content {
+                padding: 32px;
+            }
+
+            section h2 {
+                font-size: 24px;
+            }
+
+            .courses-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                padding: 24px;
+            }
+
+            .main-content {
+                padding: 24px;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            .name h1 {
+                font-size: 24px;
+            }
+
+            .name .gradient-text {
+                font-size: 24px;
+            }
+
+            section h2 {
+                font-size: 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <!-- Profile Section -->
+            <div class="profile-image">
+                <div class="profile-image-inner">MS</div>
+            </div>
+
+            <div class="name">
+                <h1>Muhammad</h1>
+                <h1 class="gradient-text">Shtaiwi</h1>
+            </div>
+
+            <div class="title">
+                <p>Software Engineer</p>
+                <p>Full Stack Developer</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Contact Information -->
+            <h3 class="section-title">Contact</h3>
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <div>
+                    <p>Email</p>
+                    <a href="mailto:mhmdshtawe212@gmail.com">mhmdshtawe212@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <div>
+                    <p>Phone</p>
+                    <p>0780112811</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <div>
+                    <p>Location</p>
+                    <p>jordan</p>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <h3 class="section-title" style="margin-top: 24px;">Social</h3>
+            <div class="social-links">
+                <a href="https://github.com/muhammadshtaiwi" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/muhammadshtaiwi" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.736 0-9.646h3.554v1.348c.42-.648 1.36-1.573 3.322-1.573 2.429 0 4.251 1.574 4.251 4.963v5.908zM5.337 8.855c-1.144 0-1.915-.762-1.915-1.715 0-.955.77-1.715 1.926-1.715 1.144 0 1.915.76 1.915 1.715 0 .953-.771 1.715-1.926 1.715zm1.586 11.597H3.73V9.861h3.193v10.591zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                    </svg>
+                </a>
+                <a href="https://twitter.com/muhammadshtaiwi" target="_blank" rel="noopener noreferrer" class="social-link" title="Twitter">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.953 4.57a10 10 0 002.856-3.515 9.953 9.953 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Skills -->
+            <h3 class="section-title" style="margin-top: 32px;">Skills</h3>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <p>Web Development</p>
+                    <p>Expert</p>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 95%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <p>Graphic Design</p>
+                    <p>Advanced</p>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 85%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <p>Mobile Development</p>
+                    <p>Advanced</p>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 85%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <p>Game Development</p>
+                    <p>Intermediate</p>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 70%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <p>Backend Development</p>
+                    <p>Advanced</p>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 85%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <p>Database Design</p>
+                    <p>Expert</p>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 95%;"></div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <h3 class="section-title" style="margin-top: 32px;">Languages</h3>
+            <div class="language-item">
+                <p>Arabic</p>
+                <p>Native</p>
+            </div>
+            <div class="language-item">
+                <p>English</p>
+                <p>Fluent</p>
+            </div>
+            <div class="language-item">
+                <p>Hebrew</p>
+                <p>Intermediate</p>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- About Section -->
+            <section>
+                <h2>About Me</h2>
+                <p class="about-text">
+                    I am a passionate Software Engineer with expertise in creating innovative digital solutions. My journey in technology spans web development, graphic design, and mobile application development. I thrive on transforming complex problems into elegant, user-friendly experiences. With a strong foundation in modern technologies and a creative mindset, I continuously push the boundaries of what's possible in software engineering.
+                </p>
+            </section>
+
+            <!-- Professional Experience -->
+            <section>
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                    </svg>
+                    summary
+                </h2>
+
+                <div class="experience-item">
+                    <h3>Senior Frontend Developer</h3>
+                    <p class="company">Tech Innovations Ltd.</p>
+                    <p class="period">2022 - Present</p>
+                    <p class="description">Leading frontend development team, architecting scalable web applications using React and modern JavaScript frameworks. Implementing responsive designs and optimizing performance.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Full Stack Developer</h3>
+                    <p class="company">Digital Solutions Co.</p>
+                    <p class="period">2020 - 2022</p>
+                    <p class="description">Developed end-to-end web solutions, managed databases, and implemented RESTful APIs for various client projects. Collaborated with cross-functional teams to deliver high-quality products.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Graphic Designer</h3>
+                    <p class="company">Creative Studio</p>
+                    <p class="period">2019 - 2020</p>
+                    <p class="description">Created visual designs for web and mobile applications, branding materials, and marketing campaigns. Maintained brand consistency across all digital platforms.</p>
+                </div>
+            </section>
+
+            <!-- Education & Certifications -->
+            <section>
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6m0 0v6m0-6H2m0 0v6m0-6V4"></path>
+                    </svg>
+                    Education & Certifications
+                </h2>
+
+                <div class="education-card">
+                    <h3>Bachelor of Science - Software Engineering</h3>
+                    <p class="institution">University of Technology</p>
+                    <p class="year">2018 - 2022</p>
+                </div>
+
+                <div class="education-card">
+                    <h3>🏆 Cypher Kingdom CTF</h3>
+                    <p class="institution">Capture The Flag Competition Certificate</p>
+                    <p class="year">2024</p>
+                    <p class="description">Successfully completed advanced cybersecurity challenges demonstrating expertise in ethical hacking, cryptography, and security analysis.</p>
+                </div>
+            </section>
+
+            <!-- Courses & Training -->
+            <section>
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polyline>
+                        <line x1="12" y1="12" x2="20" y2="7.5"></line>
+                        <line x1="12" y1="12" x2="12" y2="21"></line>
+                        <line x1="12" y1="12" x2="4" y2="7.5"></line>
+                    </svg>
+                    Professional Courses
+                </h2>
+
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <h3>Advanced Web Development</h3>
+                        <p class="institution">Online Academy</p>
+                        <p class="year">2024</p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>UI/UX Design Masterclass</h3>
+                        <p class="institution">Design Institute</p>
+                        <p class="year">2023</p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>Mobile App Development</h3>
+                        <p class="institution">Tech University</p>
+                        <p class="year">2023</p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>Game Design Fundamentals</h3>
+                        <p class="institution">Gaming Academy</p>
+                        <p class="year">2022</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Skills -->
+            <section>
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polyline>
+                        <line x1="12" y1="12" x2="20" y2="7.5"></line>
+                        <line x1="12" y1="12" x2="12" y2="21"></line>
+                        <line x1="12" y1="12" x2="4" y2="7.5"></line>
+                    </svg>
+                    Technical Expertise
+                </h2>
+
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>Frontend</h3>
+                        <p>HTML, CSS, JavaScript, React, Vue.js, Tailwind CSS</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>Backend</h3>
+                        <p>Node.js, Express, Python, Django, REST APIs</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>Databases</h3>
+                        <p>MySQL, PostgreSQL, MongoDB, Firebase</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>Tools & Platforms</h3>
+                        <p>Git, Docker, AWS, Figma, Adobe Suite</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="cta-section">
+                <h3>Let's Work Together</h3>
+                <p>I'm always interested in hearing about new projects and opportunities.</p>
+                <div class="cta-buttons">
+                    <a href="mailto:mhmdshtawe212@gmail.com" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        Get In Touch
+                    </a>
+                    <a href="https://github.com/muhammadshtaiwi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        View Projects
+                    </a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>© 2026 Muhammad Shtaiwi. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
